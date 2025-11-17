@@ -1,7 +1,7 @@
-package model;
+package model.entidade;
 
 public class CPF {
-    private String numero; // Armazena o CPF *após* ser validado
+    private final String numero; // Armazena o CPF *após* ser validado
 
     // --- CONSTRUTOR-VALİDADOR ---
     public CPF(String cpfStr) {
@@ -10,7 +10,7 @@ public class CPF {
 
         // 1. Tenta validar
         if (!this.validarCPF(cpfLimpo)) {
-            // 2. Se falhar, lança a Exceção 💣
+            // 2. Se falhar, lança a Exceção
             throw new IllegalArgumentException("CPF inválido!");
         }
 
@@ -18,16 +18,13 @@ public class CPF {
         this.numero = cpfLimpo;
     }
 
-    // Método Getter
+
     public String getNumero() {
         return this.numero;
     }
 
-    // A lógica de negócio "secreta"
     private boolean validarCPF(String cpf) {
-        // ... aqui entraria toda a lógica de 11 dígitos,
-        // cálculo dos dígitos verificadores, etc. ...
-        // (Isso é o que você vai pesquisar e implementar)
-        return true; // Apenas para compilar
+
+        return true;
     }
 }

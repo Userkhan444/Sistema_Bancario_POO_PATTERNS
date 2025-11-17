@@ -1,13 +1,13 @@
-package model;
+package model.entidade;
 
 public class Agencia {
-    private String numeroAgencia;
+    private final String numeroAgencia;
 
     // --- CONSTRUTOR-VALIDADOR ---
     public Agencia(String agenciaStr) {
         // 1. Tenta validar (Regra de Exemplo: agência deve ter 4 dígitos)
         if (agenciaStr == null || !agenciaStr.matches("\\d{4}")) {
-            // 2. Se falhar, lança a Exceção 💣
+            // 2. Se falhar, lança a Exceção
             throw new IllegalArgumentException("Formato de agência inválido! Deve ter 4 dígitos.");
         }
 
@@ -15,7 +15,7 @@ public class Agencia {
         this.numeroAgencia = agenciaStr;
     }
 
-    // Getter (para que a Conta possa ler)
+    // Getter
     public String getNumero() {
         return this.numeroAgencia;
     }

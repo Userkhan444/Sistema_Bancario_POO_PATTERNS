@@ -1,4 +1,4 @@
-package model;
+package model.entidade;
 
 // 1. Herda de Conta
 public class ContaCorrente extends Conta {
@@ -22,10 +22,7 @@ public class ContaCorrente extends Conta {
 
     // --- IMPLEMENTAÇÃO DO CONTRATO ---
 
-    /**
-     * 2. Implementação obrigatória do método abstrato da mãe.
-     * Esta é a lógica de negócio específica da Conta Corrente.
-     */
+
     @Override
     public String sacar(double valor, String senhaDigitada) {
 
@@ -34,13 +31,12 @@ public class ContaCorrente extends Conta {
             return "SENHA_INVALIDA";
         }
 
-        // 2. Checagem de Saldo (A REGRA DA CONTA CORRENTE)
+        // 2. Checagem de Saldo
         double saldoDisponivel = this.getSaldo() + this.limiteCredito;
         if (valor > saldoDisponivel) {
             return "SALDO_INSUFICIENTE";
         }
 
-        // 3. Sucesso! (herdada)
         double novoSaldo = this.getSaldo() - valor;
         this.setSaldo(novoSaldo); // Usa o "setter da família" (protected)
 
