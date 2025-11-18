@@ -4,6 +4,8 @@ import model.entidade.Cliente;
 import model.entidade.ContaCorrente;
 import model.entidade.ContaPoupanca;
 
+import java.math.BigDecimal;
+
 public class ContaFactory {
 
     // --- DEPENDÊNCIA ---
@@ -18,14 +20,14 @@ public class ContaFactory {
     // --- MÉTODOS DE CRIAÇÃO ---
 
     public ContaCorrente criarContaCorrente(Cliente titular, String senhaAcessoStr,
-                                            String senhaTransacaoStr, double limiteCredito) {
+                                            String senhaTransacaoStr, BigDecimal limiteCredito) {
 
         // 1. A FÁBRICA GERA OS DADOS
         String agencia = this.gerador.getAgenciaPadrao(); // ex: "0001"
         String numero = this.gerador.getProximoNumeroConta(); // ex: "12346-7"
 
         // 2. A FÁBRICA CHAMA O CONSTRUTOR CORRETO
-        // A validação (senha, formato) acontece dentro do construtor da ContaCorrente
+
         return new ContaCorrente(titular, agencia, numero,
                 senhaAcessoStr, senhaTransacaoStr,
                 limiteCredito);

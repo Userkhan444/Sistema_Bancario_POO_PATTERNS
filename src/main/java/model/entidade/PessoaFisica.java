@@ -25,7 +25,6 @@ public class PessoaFisica extends Cliente {
 
     @Override
     public String getIdentificador() {
-        // Assumindo que a classe CPF tem um getter
         return this.cpf.getNumero();
     }
 }

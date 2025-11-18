@@ -13,8 +13,8 @@ public class Endereco {
     // --- CONSTRUTOR-VALIDADOR ---
     public Endereco(String rua, String numero, String bairro, String cidade, String cep) {
 
-        // --- VALIDAÇÃO (Exemplo com CEP) ---
-        // Regra de Exemplo: CEP deve ter o formato XXXXX-XXX
+        // --- VALIDAÇÃO ---
+        // CEP deve ter o formato XXXXX-XXX
         if (!Pattern.matches("\\d{5}-\\d{3}", cep)) {
             // Lança a Exceção se o formato for inválido
             throw new IllegalArgumentException("Formato de CEP inválido! Use XXXXX-XXX.");

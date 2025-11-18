@@ -1,90 +1,96 @@
 package model.entidade;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public abstract class Conta {
 
     // --- ATRIBUTOS ---
-
     private final Agencia agencia;
     private final NumeroConta numero;
     private final Cliente titular;
-    private Senha senhaAcesso;      // A de 6 dígitos
-    private Senha senhaTransacao;   // A de 8 dígitos
 
-    private double saldo;
+    private Senha senhaAcesso;
+    private Senha senhaTransacao;
 
+    // Dinheiro e Histórico
+    private BigDecimal saldo = BigDecimal.ZERO; // Inicializa com ZERO
+    private List<Transacao> extrato;
 
     // --- CONSTRUTOR ---
-
     public Conta(Cliente titular, String agenciaStr, String numeroStr,
                  String senhaAcessoStr, String senhaTransacaoStr) {
 
         this.titular = titular;
-
-        // Valida e cria os objetos de valor
         this.agencia = new Agencia(agenciaStr);
         this.numero = new NumeroConta(numeroStr);
-
-
         this.senhaAcesso = new Senha(senhaAcessoStr, titular, 6);
-
         this.senhaTransacao = new Senha(senhaTransacaoStr, titular, 8);
 
-
-        this.saldo = 0.0;
+        // Inicializa a lista do extrato
+        this.extrato = new ArrayList<>();
+        registrarTransacao("Abertura de Conta", BigDecimal.ZERO);
     }
 
+    // --- MÉTODOS AUXILIARES (Protected) ---
 
-    // --- MÉTODOS ABSTRATOS  ---
+    protected void registrarTransacao(String descricao, BigDecimal valorMovimentado) {
+        Transacao t = new Transacao(descricao, valorMovimentado, this.saldo);
+        this.extrato.add(t);
+    }
 
-    public abstract String sacar(double valor, String senhaDigitada);
+    // --- MÉTODOS ABSTRATOS ---
+    public abstract String sacar(BigDecimal valor, String senhaDigitada);
 
+    // --- MÉTODOS CONCRETOS ---
 
-    // --- MÉTODOS CONCRETOS  ---
-
-    public void depositar(double valor) {
-        if (valor > 0) {
-            this.saldo += valor; // Acesso direto, pois estamos DENTRO da classe
+    public void depositar(BigDecimal valor) {
+        // Validação: valor > 0
+        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Valor deve ser positivo e não nulo");
         }
+
+        // Soma: this.saldo + valor
+        this.saldo = this.saldo.add(valor);
+
+        // Registra no histórico
+        registrarTransacao("Depósito Recebido", valor);
     }
-    // Dentro da classe abstrata Conta.java
 
+    // --- MÉTODOS DE SENHA  ---
     public void alterarSenhaAcesso(String novaSenhaStr) {
-        // 1. Reutiliza nosso construtor-validador 🛠️
-        // Se a senha nova for inválida (sequência, CPF, etc.),
-        // a linha abaixo vai lançar a Exceção e parar a execução.
-        Senha novaSenhaValidada = new Senha(novaSenhaStr, this.titular, 6);
-
-        // 2. Se a validação passou, atualiza o atributo
-        this.senhaAcesso = novaSenhaValidada;
+        this.senhaAcesso = new Senha(novaSenhaStr, this.titular, 6);
     }
 
     public void alterarSenhaTransacao(String novaSenhaStr) {
+        this.senhaTransacao = new Senha(novaSenhaStr, this.titular, 8);
+    }
 
-        Senha novaSenhaValidada = new Senha(novaSenhaStr, this.titular, 8);
-
-        // 2. Se a validação passou, atualiza o atributo
-        this.senhaTransacao = novaSenhaValidada;
+    public boolean verificarSenhaAcesso(String senhaDigitada) {
+        return this.senhaAcesso.verificar(senhaDigitada);
     }
 
     public boolean verificarSenhaTransacao(String senhaDigitada) {
-        // A classe Senha é que sabe como se verificar
         return this.senhaTransacao.verificar(senhaDigitada);
     }
 
-    // --- GETTERS E SETTERS (Encapsulamento) ---
+    // --- GETTERS E SETTERS ---
 
-    // Getter público para o saldo
-    public double getSaldo() {
+    public BigDecimal getSaldo() {
         return this.saldo;
     }
 
-    // Setter "da família" (Protected)
-    // Usado pelas filhas para atualizar o saldo privado da mãe.
-    protected void setSaldo(double novoSaldo) {
+    // Retorna extrato somente leitura
+    public List<Transacao> getExtrato() {
+        return Collections.unmodifiableList(this.extrato);
+    }
+
+    protected void setSaldo(BigDecimal novoSaldo) {
         this.saldo = novoSaldo;
     }
 
-    // Getters públicos para os outros dados
     public Agencia getAgencia() { return this.agencia; }
     public NumeroConta getNumero() { return this.numero; }
     public Cliente getTitular() { return this.titular; }

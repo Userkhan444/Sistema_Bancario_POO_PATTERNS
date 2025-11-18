@@ -1,36 +1,40 @@
 package model.entidade;
 
-// 1. "extends Conta"
-public class ContaPoupanca extends Conta {
+import java.math.BigDecimal;
 
-    // --- CONSTRUTOR ---
+public class ContaPoupanca extends Conta {
 
     public ContaPoupanca(Cliente titular, String agenciaStr, String numeroStr,
                          String senhaAcessoStr, String senhaTransacaoStr) {
-
         super(titular, agenciaStr, numeroStr, senhaAcessoStr, senhaTransacaoStr);
     }
 
-
-    // --- IMPLEMENTAÇÃO DO CONTRATO ---
-
     @Override
-    public String sacar(double valor, String senhaDigitada) {
+    public String sacar(BigDecimal valor, String senhaDigitada) {
 
-        // 1. Checagem de Senha (usando o método herdado da mãe)
+        // 1. Verifica Senha
         if (!this.verificarSenhaTransacao(senhaDigitada)) {
             return "SENHA_INVALIDA";
         }
 
-        // 2. Checagem de Saldo
-        if (valor > this.getSaldo()) {
+        // 2. Valida valor positivo
+        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
+            return "VALOR_INVALIDO";
+        }
+
+        // 3. Verifica Saldo ( valor > saldo )
+        if (valor.compareTo(this.getSaldo()) > 0) {
             return "SALDO_INSUFICIENTE";
         }
 
-        double novoSaldo = this.getSaldo() - valor;
-        this.setSaldo(novoSaldo); // Usa o "setter da família" (protected)
+        // 4. Efetua Saque ( saldo - valor )
+        BigDecimal novoSaldo = this.getSaldo().subtract(valor);
+        this.setSaldo(novoSaldo);
+
+        // 5. Registra no Extrato!
+        // O negate() transforma 100 em -100 para o extrato
+        this.registrarTransacao("Saque Realizado", valor.negate());
 
         return "SUCESSO";
     }
-
 }

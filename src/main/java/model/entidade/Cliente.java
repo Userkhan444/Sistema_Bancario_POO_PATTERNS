@@ -41,4 +41,11 @@ public abstract class Cliente {
     // --- GETTERS ---
     public String getNome() { return this.nome; }
 
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
+    }
+
+    public Endereco getEndereco() {
+        return endereco;
+    }
 }

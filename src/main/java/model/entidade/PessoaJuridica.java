@@ -25,7 +25,6 @@ public class PessoaJuridica extends Cliente {
 
     @Override
     public String getIdentificador() {
-        // Assumindo que a classe CNPJ tem um getter
         return this.cnpj.getNumero();
     }
 }
